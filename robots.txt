@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nguyenmaiduy304-beep.github.io/bins-adventure/sitemap.xml
+Sitemap: https://binsadventure.github.io/bins-adventure/sitemap.xml
