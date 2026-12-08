@@ -265,7 +265,10 @@ document.getElementById('tourForm').addEventListener('submit', function(event) {
   var ref=document.referrer||'';
   var inTikTok=/TikTok|musical[_ -]?ly|Bytedance|ByteDance|TTWebView|com\\.ss\\.android\\.ugc|trill/i.test(ua)
     ||/tiktok\\.com|vm\\.tiktok\\.com|vt\\.tiktok\\.com/i.test(ref);
-  if(!inTikTok)return;
+  var isAndroid=/Android/i.test(ua);
+  // TikTok có thể ẩn chuỗi nhận diện trong một số phiên bản Android WebView.
+  // Hiện nút dự phòng trên Android để người dùng vẫn mở được bằng Chrome.
+  if(!inTikTok&&!isAndroid)return;
   var panel=document.getElementById('tiktok-browser-helper');
   var openBtn=document.getElementById('tiktok-open-external');
   var closeBtn=document.getElementById('tiktok-close-helper');
@@ -273,7 +276,6 @@ document.getElementById('tourForm').addEventListener('submit', function(event) {
   var iosGuide=document.getElementById('tiktok-ios-guide');
   if(!panel||!openBtn)return;
   panel.style.display='block';
-  var isAndroid=/Android/i.test(ua);
   var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   openBtn.addEventListener('click',function(){
     var destination=window.location.href.split('#')[0];
