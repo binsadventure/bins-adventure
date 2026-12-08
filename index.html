@@ -262,7 +262,9 @@ document.getElementById('tourForm').addEventListener('submit', function(event) {
 <script>
 (function(){
   var ua=navigator.userAgent||'';
-  var inTikTok=/TikTok|musical_ly|BytedanceWebview/i.test(ua);
+  var ref=document.referrer||'';
+  var inTikTok=/TikTok|musical[_ -]?ly|Bytedance|ByteDance|TTWebView|com\\.ss\\.android\\.ugc|trill/i.test(ua)
+    ||/tiktok\\.com|vm\\.tiktok\\.com|vt\\.tiktok\\.com/i.test(ref);
   if(!inTikTok)return;
   var panel=document.getElementById('tiktok-browser-helper');
   var openBtn=document.getElementById('tiktok-open-external');
