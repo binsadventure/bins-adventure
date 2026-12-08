@@ -278,14 +278,10 @@ document.getElementById('tourForm').addEventListener('submit', function(event) {
   panel.style.display='block';
   var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   openBtn.addEventListener('click',function(e){
+    // Android: để WebView xử lý trực tiếp liên kết intent của thẻ <a>.
+    // Không dùng window.location trong JavaScript vì một số WebView chặn chuyển hướng đó.
+    if(isAndroid)return;
     var destination=window.location.href.split('#')[0];
-    if(isAndroid){
-      e.preventDefault();
-      var u;
-      try{u=new URL(destination);var intent='intent://'+u.host+u.pathname+u.search+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(destination)+';end';window.location.href=intent;}
-      catch(e){window.open(destination,'_blank');}
-      return;
-    }
     if(isIOS){
       e.preventDefault();
       iosGuide.style.display='block';
