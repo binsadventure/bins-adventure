@@ -237,5 +237,62 @@ document.getElementById('tourForm').addEventListener('submit', function(event) {
  }catch(e){console.warn('Lỗi tải dữ liệu website',e);}
 })();
 </script>
+
+<style>
+  #tiktok-browser-helper{display:none;position:fixed;z-index:99999;left:12px;right:12px;bottom:14px;max-width:560px;margin:auto;padding:15px 16px;background:#171717;border:1px solid #f5a623;border-radius:12px;box-shadow:0 8px 30px #0009;color:#fff}
+  #tiktok-browser-helper .tiktok-helper-title{font-weight:900;color:#f5a623;font-size:15px;margin:0 28px 5px 0}
+  #tiktok-browser-helper p{font-size:13px;line-height:1.45;color:#ddd;margin:0 0 12px}
+  #tiktok-browser-helper .tiktok-helper-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+  #tiktok-browser-helper button{font:700 13px Arial,sans-serif;border:0;border-radius:6px;padding:11px 14px;cursor:pointer}
+  #tiktok-open-external{background:#f5a623;color:#17120a;flex:1}
+  #tiktok-close-helper{background:#343434;color:#fff}
+  #tiktok-helper-dismiss{position:absolute;right:10px;top:8px;background:transparent!important;color:#aaa;padding:5px 8px!important;font-size:20px!important}
+  #tiktok-ios-guide{display:none;margin-top:10px;padding:10px;background:#242424;border-radius:7px;font-size:12px;color:#f2e6d2}
+</style>
+<aside id="tiktok-browser-helper" aria-live="polite">
+  <button id="tiktok-helper-dismiss" type="button" aria-label="Đóng">×</button>
+  <div class="tiktok-helper-title">Mở BIN's Adventure bằng trình duyệt</div>
+  <p>Để xem website đầy đủ và đăng ký tour thuận tiện hơn, hãy mở bằng Chrome hoặc Safari.</p>
+  <div class="tiktok-helper-actions">
+    <button id="tiktok-open-external" type="button">↗ MỞ BẰNG TRÌNH DUYỆT</button>
+    <button id="tiktok-close-helper" type="button">Để sau</button>
+  </div>
+  <div id="tiktok-ios-guide">Trên iPhone: nhấn dấu <strong>…</strong> ở góc TikTok, sau đó chọn <strong>Mở bằng trình duyệt</strong> hoặc <strong>Open in Browser</strong> để mở bằng Safari.</div>
+</aside>
+<script>
+(function(){
+  var ua=navigator.userAgent||'';
+  var inTikTok=/TikTok|musical_ly|BytedanceWebview/i.test(ua);
+  if(!inTikTok)return;
+  var panel=document.getElementById('tiktok-browser-helper');
+  var openBtn=document.getElementById('tiktok-open-external');
+  var closeBtn=document.getElementById('tiktok-close-helper');
+  var dismissBtn=document.getElementById('tiktok-helper-dismiss');
+  var iosGuide=document.getElementById('tiktok-ios-guide');
+  if(!panel||!openBtn)return;
+  panel.style.display='block';
+  var isAndroid=/Android/i.test(ua);
+  var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  openBtn.addEventListener('click',function(){
+    var destination=window.location.href.split('#')[0];
+    if(isAndroid){
+      var u;
+      try{u=new URL(destination);var intent='intent://'+u.host+u.pathname+u.search+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(destination)+';end';window.location.href=intent;}
+      catch(e){window.open(destination,'_blank');}
+      return;
+    }
+    if(isIOS){
+      iosGuide.style.display='block';
+      openBtn.textContent='ĐÃ HIỂU – MỞ MENU TIKTOK';
+      return;
+    }
+    window.open(destination,'_blank','noopener');
+  });
+  function hide(){panel.style.display='none';}
+  closeBtn.addEventListener('click',hide);
+  dismissBtn.addEventListener('click',hide);
+})();
+</script>
+
 </body>
 </html>
