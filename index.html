@@ -239,7 +239,7 @@ document.getElementById('tourForm').addEventListener('submit', function(event) {
 </script>
 
 <style>
-  #tiktok-browser-helper{display:none;position:fixed;z-index:99999;left:12px;right:12px;bottom:14px;max-width:560px;margin:auto;padding:15px 16px;background:#171717;border:1px solid #f5a623;border-radius:12px;box-shadow:0 8px 30px #0009;color:#fff}
+  #tiktok-browser-helper{display:block;position:fixed;z-index:2147483647;left:12px;right:12px;bottom:14px;max-width:560px;margin:auto;padding:15px 16px;background:#171717;border:1px solid #f5a623;border-radius:12px;box-shadow:0 8px 30px #0009;color:#fff}
   #tiktok-browser-helper .tiktok-helper-title{font-weight:900;color:#f5a623;font-size:15px;margin:0 28px 5px 0}
   #tiktok-browser-helper p{font-size:13px;line-height:1.45;color:#ddd;margin:0 0 12px}
   #tiktok-browser-helper .tiktok-helper-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
@@ -254,7 +254,7 @@ document.getElementById('tourForm').addEventListener('submit', function(event) {
   <div class="tiktok-helper-title">Mở BIN's Adventure bằng trình duyệt</div>
   <p>Để xem website đầy đủ và đăng ký tour thuận tiện hơn, hãy mở bằng Chrome hoặc Safari.</p>
   <div class="tiktok-helper-actions">
-    <button id="tiktok-open-external" type="button">↗ MỞ BẰNG TRÌNH DUYỆT</button>
+    <a id="tiktok-open-external" href="intent://binsadventure.github.io/bins-adventure/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fbinsadventure.github.io%2Fbins-adventure%2F;end" style="display:block;text-align:center;text-decoration:none;font:700 13px Arial,sans-serif;border:0;border-radius:6px;padding:11px 14px;cursor:pointer">↗ MỞ BẰNG CHROME</a>
     <button id="tiktok-close-helper" type="button">Để sau</button>
   </div>
   <div id="tiktok-ios-guide">Trên iPhone: nhấn dấu <strong>…</strong> ở góc TikTok, sau đó chọn <strong>Mở bằng trình duyệt</strong> hoặc <strong>Open in Browser</strong> để mở bằng Safari.</div>
@@ -277,15 +277,17 @@ document.getElementById('tourForm').addEventListener('submit', function(event) {
   if(!panel||!openBtn)return;
   panel.style.display='block';
   var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  openBtn.addEventListener('click',function(){
+  openBtn.addEventListener('click',function(e){
     var destination=window.location.href.split('#')[0];
     if(isAndroid){
+      e.preventDefault();
       var u;
       try{u=new URL(destination);var intent='intent://'+u.host+u.pathname+u.search+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(destination)+';end';window.location.href=intent;}
       catch(e){window.open(destination,'_blank');}
       return;
     }
     if(isIOS){
+      e.preventDefault();
       iosGuide.style.display='block';
       openBtn.textContent='ĐÃ HIỂU – MỞ MENU TIKTOK';
       return;
